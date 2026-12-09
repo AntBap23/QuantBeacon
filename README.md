@@ -1,8 +1,16 @@
-# QuantBeacon
+# QuantBeacon — Market Research in Discord
 
-AI market signals in Discord.
+A Discord bot that brings market snapshots, technical indicators, news sentiment, and asset comparisons into slash-command reports. The project combines several data providers with modular analysis and formatted Discord embeds.
 
-QuantBeacon is a Railway-ready Discord bot that pulls live stock and crypto market data, summarizes recent business news, and delivers AI-assisted quant signals through slash commands and Discord embeds.
+## Technical highlights
+
+- Separate stock, crypto, news, sentiment, and technical-analysis modules.
+- A transparent composite scoring formula in [analysis/quant_engine.py](analysis/quant_engine.py).
+- TextBlob sentiment by default, with an optional heavier FinBERT path.
+- Partial-failure handling so an unavailable provider does not necessarily prevent every result.
+- Included container and Railway configuration.
+
+The composite is a heuristic research score, not a calibrated return forecast. The repository does not demonstrate profitable out-of-sample trading performance, and upstream data can be delayed, unavailable, or subject to provider limits.
 
 ## Features
 
@@ -14,14 +22,6 @@ QuantBeacon is a Railway-ready Discord bot that pulls live stock and crypto mark
 - Partial-failure handling allows the bot to return usable results even if one upstream API is unavailable
 - Railway deployment support is included with `Dockerfile`, `Procfile`, and `railway.toml`
 
-## What Changed
-
-- The project is now fully branded as `QuantBeacon`
-- The bot runs through Discord slash commands using `discord.py` 2.x
-- Market data is split into dedicated modules for stocks, crypto, news, sentiment, and technical analysis
-- The repository includes a GitHub-to-Railway deployment path out of the box
-- `.env.example` now documents both required secrets and optional Discord metadata values
-
 ## Commands
 
 - `/analyze <symbol>`: Quick snapshot for a stock or major crypto asset
@@ -32,10 +32,10 @@ QuantBeacon is a Railway-ready Discord bot that pulls live stock and crypto mark
 ## Data Sources
 
 - Stocks and fundamentals: `yfinance`
-- Crypto pricing and market data: CoinGecko free API
-- Business and financial news: NewsAPI free tier
+- Crypto pricing and market data: CoinGecko API
+- Business and financial news: NewsAPI
 - Sentiment: TextBlob by default, optional FinBERT via `transformers`
-- Fear & Greed Index: alternative.me free API
+- Fear & Greed Index: alternative.me API
 
 ## Project Structure
 
@@ -113,7 +113,7 @@ QuantBeacon can be self-hosted on any machine that can run Python 3.11 and stay 
 Example:
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/AntBap23/QuantBeacon.git
 cd QuantBeacon
 python3 -m venv .venv
 source .venv/bin/activate
@@ -125,7 +125,7 @@ When the bot starts successfully, you should see logs that QuantBeacon synced co
 
 ## Railway Deployment
 
-Railway is the easiest hosted option for this project because the repository already includes the files Railway expects.
+Railway hosting configuration is included in the repository.
 
 1. Push the QuantBeacon repo to GitHub.
 2. Create a new project in Railway.
